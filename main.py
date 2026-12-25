@@ -3,14 +3,14 @@
 from pathlib import Path
 
 REVIEW = (
-    "Two stars: in 2026 I paid rent on time, ghosted my gym like an ex, "
-    "and called coffee-fueled deadline panic a character arc."
+    "A generous two stars: in 2026 I paid rent on time, ghosted my gym "
+    "like an ex, and mistook coffee-fueled deadline panic for character development."
 )
 
 
 def checked_review() -> str:
     """Return the review only if it stays one short line."""
-    if not 1 <= len(REVIEW) <= 159 or "\n" in REVIEW:
+    if not 1 <= len(REVIEW) <= 159 or "\n" in REVIEW or REVIEW != REVIEW.strip():
         raise ValueError("review must be a single line of 1 to 159 characters")
     return REVIEW
 
